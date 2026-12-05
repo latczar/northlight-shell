@@ -75,25 +75,25 @@
         "tab": "Local garage",
         "heading": "The friendly local garage",
         "body": "Book your car in with a local garage that tells you plainly what it needs, and what it doesn't, before any work starts.",
-        "image": "kestrel-exterior.svg",
+        "image": "kestrel-workshop.webp",
         "video": "",
-        "alt": "Illustration of the Kestrel Garage workshop with three roller doors",
+        "alt": "A car on a two-post lift in a garage workshop",
         "accent": "in Milbrook"
       },
       {
         "tab": "Brakes",
         "heading": "Brakes you can count on.",
         "body": "Squealing, grinding or a soft pedal? Bring it in and we'll take a look.",
-        "image": "kestrel-brakes.svg",
-        "alt": "Illustration of a brake disc",
+        "image": "kestrel-brakes.webp",
+        "alt": "A brake disc and calliper on a car in the workshop",
         "accent": "Stop with confidence."
       },
       {
         "tab": "Tyres",
         "heading": "Where the road meets the car.",
         "body": "Tyres, rotations and alignment that keep you planted through every season.",
-        "image": "kestrel-tyres.svg",
-        "alt": "Illustration of a tyre and wheel",
+        "image": "kestrel-tyres.webp",
+        "alt": "A tyre being fitted to an alloy wheel on a tyre machine",
         "accent": "Tyres, done right."
       }
     ],
@@ -106,25 +106,25 @@
     "tiles": [
       {
         "label": "Brakes",
-        "image": "kestrel-brakes.svg",
+        "image": "kestrel-brakes.webp",
         "href": "/services/brakes/",
         "icon": "brake"
       },
       {
         "label": "Suspension",
-        "image": "kestrel-suspension.svg",
+        "image": "kestrel-suspension.webp",
         "href": "/services/suspension/",
         "icon": "spring"
       },
       {
         "label": "Tyres",
-        "image": "kestrel-tyres.svg",
+        "image": "kestrel-tyres.webp",
         "href": "/services/tyres/",
         "icon": "tyre"
       },
       {
         "label": "Servicing",
-        "image": "kestrel-under-bonnet.svg",
+        "image": "kestrel-servicing.webp",
         "href": "/services/servicing/",
         "icon": "wrench"
       }
@@ -134,8 +134,8 @@
       "heading": "Here's what you can expect.",
       "body": "A short look inside the workshop: the bays, the team, and how a visit works from drop-off to collection.",
       "video": "",
-      "poster": "kestrel-service-bays.svg",
-      "poster_alt": "Illustration of a car on a workshop lift",
+      "poster": "kestrel-mechanic.webp",
+      "poster_alt": "A mechanic checking the engine of a car with the bonnet open",
       "video_placeholder": "Intro video coming soon",
       "points": [
         {
@@ -157,8 +157,8 @@
       "heading": "Meet Robin.",
       "body": "Robin Hale runs the garage. You'll always speak to someone who knows your car.",
       "story_placeholder": "Robin's story is coming soon.",
-      "image": "kestrel-front-desk.svg",
-      "image_alt": "Illustration of the garage front desk",
+      "image": "kestrel-under-car.webp",
+      "image_alt": "A mechanic working under a car raised on a lift",
       "photo_placeholder": "Team profiles are not written yet.",
       "enabled": false
     },
@@ -176,14 +176,14 @@
         "Paintwork",
         "Welding"
       ],
-      "image": "kestrel-front-desk.svg",
-      "image_alt": "Illustration of the garage front desk"
+      "image": "kestrel-under-car.webp",
+      "image_alt": "A mechanic working under a car raised on a lift"
     },
     "visit": {
       "eyebrow": "Your local garage in Milbrook",
       "heading": "Visit the garage",
-      "image": "kestrel-entrance.svg",
-      "image_alt": "Illustration of the garage entrance",
+      "image": "kestrel-door.webp",
+      "image_alt": "A grey roller door beside a brick wall",
       "address_label": "Find us",
       "hours_label": "Opening hours",
       "phone_label": "Give us a call",
@@ -228,8 +228,8 @@
     "eyebrow": "Services",
     "heading": "Garage services in Milbrook",
     "intro": "Brake repairs, suspension and steering, tyres and routine servicing. Call the garage to talk about your car and arrange a visit.",
-    "hero_image": "kestrel-service-bays.svg",
-    "hero_alt": "Illustration of a car on a workshop lift",
+    "hero_image": "kestrel-mechanic.webp",
+    "hero_alt": "A mechanic checking the engine of a car with the bonnet open",
     "items": [
       {
         "id": "brakes",
@@ -240,8 +240,8 @@
           "Pads and discs",
           "Brake fluid and repairs"
         ],
-        "image": "kestrel-brakes.svg",
-        "alt": "Illustration of a brake disc"
+        "image": "kestrel-brakes.webp",
+        "alt": "A brake disc and calliper on a car in the workshop"
       },
       {
         "id": "suspension",
@@ -252,8 +252,8 @@
           "Shock absorbers and springs",
           "Track rod ends and bushes"
         ],
-        "image": "kestrel-suspension.svg",
-        "alt": "Illustration of a suspension spring"
+        "image": "kestrel-suspension.webp",
+        "alt": "A car cut away to show its front suspension spring and wheel"
       },
       {
         "id": "tyres",
@@ -264,8 +264,8 @@
           "Puncture repairs",
           "Wheel alignment"
         ],
-        "image": "kestrel-tyres.svg",
-        "alt": "Illustration of a tyre and wheel"
+        "image": "kestrel-tyres.webp",
+        "alt": "A tyre being fitted to an alloy wheel on a tyre machine"
       },
       {
         "id": "servicing",
@@ -277,8 +277,8 @@
           "Air and pollen filters",
           "Wiper blades"
         ],
-        "image": "kestrel-under-bonnet.svg",
-        "alt": "Illustration of a spanner"
+        "image": "kestrel-servicing.webp",
+        "alt": "Engine oil draining from a car during a service"
       }
     ],
     "not_offered_heading": "What we don't do",
@@ -290,14 +290,14 @@
     "eyebrow": "About Kestrel",
     "heading": "About Kestrel Garage",
     "intro": "Kestrel Garage sits on Mill Lane in Milbrook, looking after drivers from the town and the surrounding villages.",
-    "hero_image": "kestrel-waiting-room.svg",
-    "hero_alt": "Illustration of the waiting area with a chair and a cup of tea",
+    "hero_image": "kestrel-under-car.webp",
+    "hero_alt": "A mechanic working under a car raised on a lift",
     "tour": {
       "eyebrow": "Take the tour",
       "heading": "See the workshop.",
       "body": "A short video tour of the workshop is on its way.",
       "video": "",
-      "poster": "kestrel-exterior.svg",
+      "poster": "kestrel-workshop.webp",
       "video_placeholder": "Workshop tour coming soon"
     }
   },
@@ -325,5 +325,5 @@
       "cta": "Call 01632 960 041"
     }
   },
-  "credits": "Illustrations are placeholders for a fictional business."
+  "credits": "Photos are stock images from Unsplash, standing in for a fictional business."
 }

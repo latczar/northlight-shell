@@ -2,7 +2,7 @@
 
 A demo website for **Kestrel Garage**, a fictional independent car garage in the made-up town of Milbrook. Northlight uses it to show what its website manager agent, Iris, can do: audit a page, suggest SEO wording, draft changes and wait for staff approval.
 
-Everything about the business is made up. The phone number comes from the Ofcom range reserved for drama, the address and team are invented, and the images are drawn placeholders. Pages are marked `noindex` and every page says the business is fictional.
+Everything about the business is made up. The phone number comes from the Ofcom range reserved for drama, the address and team are invented, and the photos are Unsplash stock images standing in for it. Pages are marked `noindex` and every page says the business is fictional.
 
 The site is static HTML built from `site.json`. A small Cloudflare Worker serves it and hosts the Iris staff desk at `/staff/iris/`.
 
@@ -27,7 +27,7 @@ node serve.mjs 4317  # local preview at http://127.0.0.1:4317/
 | `src/styles.css`, `src/site.js` | Northlight theme tokens and layout; mobile menu and the demo form |
 | `src/content.mjs` | Service page sections and policy pages |
 | `news/` | One JSON file per news post (see `docs/NEWS.md`) |
-| `assets/` | Placeholder SVG images and brand marks, made by `scripts/make-placeholders.mjs` |
+| `assets/` | Stock photos (listed in `assets/photos.json`) and brand marks, fetched and drawn by `scripts/make-media.mjs` |
 | `worker.mjs` | Serves the static site and routes `/staff/iris/` to the staff desk |
 | `src/iris-staff.mjs`, `src/iris-view.mjs` | Staff desk: review requests, approve or request changes, and chat with Iris |
 | `src/iris-calls.mjs` | Optional call history for a voice line. Switched off unless a voice line is configured. |

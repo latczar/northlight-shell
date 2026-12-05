@@ -28,7 +28,7 @@ test('mobile startup stays under its download budget and loads nothing from othe
     expect(requests.filter(url => url.origin !== origin).map(String)).toEqual([]);
     expect(requests.some(url => url.pathname.startsWith('/video/'))).toBe(false);
     expect(requests.filter(url => url.pathname.endsWith('.woff2')).every(url => url.pathname.startsWith('/fonts/'))).toBe(true);
-    await expect(page.locator('.hero-media img')).toHaveJSProperty('currentSrc', `${origin}/img/kestrel-exterior.svg`);
+    await expect(page.locator('.hero-media img')).toHaveJSProperty('currentSrc', `${origin}/img/kestrel-workshop-800.webp`);
     expect(await page.locator('.hero-media img').evaluate(img => img.naturalWidth), 'the hero image loads').toBeGreaterThan(0);
     expect(await page.evaluate(() => [...document.images].filter(img => img.complete && img.naturalWidth === 0 && img.loading !== 'lazy').map(img => img.src)), 'no broken images').toEqual([]);
   } finally { await context.close(); }
