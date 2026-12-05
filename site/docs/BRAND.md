@@ -28,4 +28,8 @@ Headings use Manrope and body text uses Inter. Both are self-hosted from the `@f
 
 ## Images
 
-All images are flat SVG illustrations in the theme colours. They are placeholders for a fictional business and must not be replaced with photos of real places or people.
+Photos are free Unsplash stock images (Unsplash Licence) of ordinary workshop scenes: a car on a lift, brakes, suspension, tyre fitting, an oil change, a roller door. They stand in for a fictional business, so pick ones with no watermarks, logos, signs, number plates or recognisable faces, and never caption them as the real premises or staff. `assets/photos.json` lists each one with its source page; `scripts/make-media.mjs` fetches 1600px and 800px WebP crops and records them in `assets/media.json`.
+
+## Look and voice
+
+The site should read like a real independent garage, not a tech product. Pages are light, with charcoal kept for the top bar, the booking band and the footer. Headings are plain statements without full stops or slogans. The phone number, opening hours and address are always close at hand.

@@ -59,7 +59,7 @@ export const policies = {
       ['Car information', 'Articles and service descriptions are general information, not an inspection of your car or a personal repair recommendation. Follow your car’s handbook and get qualified help for your situation.'],
       ['Recalls and urgent concerns', 'To check whether your car has an open safety recall, use the GOV.UK vehicle recall checker with your registration. If your car may be unsafe to drive, arrange recovery.'],
       ['Respectful use', 'Do not attempt unauthorised access to the website or interfere with it.'],
-      ['Images', 'The illustrations on this site are placeholders. They do not show a real garage or real people.']
+      ['Images', 'The photos on this site are stock images from Unsplash. Kestrel Garage is fictional, so they do not show its premises or staff.']
     ]
   },
   accessibility: {

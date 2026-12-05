@@ -1,50 +1,117 @@
 {
-  "note": "Generated placeholder illustrations for a fictional business. Regenerate with node scripts/make-placeholders.mjs.",
+  "note": "Stock photos (Unsplash Licence) standing in for a fictional business, and the drawn brand marks. Regenerate with node scripts/make-media.mjs.",
   "images": [
     {
-      "file": "img/kestrel-exterior.svg",
-      "bytes": 2140,
-      "sha256": "3722aee37ca55e66d0de755b5f8ef93624d704bc2ee4aa5d0466faeeda559199"
+      "file": "img/kestrel-workshop.webp",
+      "bytes": 117436,
+      "sha256": "4fe90ea68bdeaab67f4d47f8bba7f6e7d653b6170b05233442b287de7d1001cf",
+      "source": "https://unsplash.com/photos/black-convertible-in-auto-repair-shop-8Z-2KzjiIm8",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-brakes.svg",
-      "bytes": 730,
-      "sha256": "4b71d821a264051cb9c643e04cc8f691e3ea38c1f29dc3a7f3ad8509aa6b2cef"
+      "file": "img/kestrel-workshop-800.webp",
+      "bytes": 49602,
+      "sha256": "2f20d7609a94b91e941f1b3132c86de32faf94eb93328c00b0a589513d5cd37a",
+      "source": "https://unsplash.com/photos/black-convertible-in-auto-repair-shop-8Z-2KzjiIm8",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-suspension.svg",
-      "bytes": 668,
-      "sha256": "641a2b18dcb609b4a428f43ef4b5f39027173b90503c171b61ec6e079b1c64a0"
+      "file": "img/kestrel-brakes.webp",
+      "bytes": 196796,
+      "sha256": "e472786f04afccf41142153f4fd61b556b8a6b21916906fd0ae59ada0ef228f9",
+      "source": "https://unsplash.com/photos/gray-and-brown-round-metal-tool-fwnTOncjeB0",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-tyres.svg",
-      "bytes": 696,
-      "sha256": "cf2c3a09d3c22d7395fcd613c82d6ba6727eca4b66888ed6e780abcf1674f44d"
+      "file": "img/kestrel-brakes-800.webp",
+      "bytes": 64258,
+      "sha256": "7620d40fa5ea0623202889b8a6789a5b679c59472eb0c2d3e7e4de540c1dba37",
+      "source": "https://unsplash.com/photos/gray-and-brown-round-metal-tool-fwnTOncjeB0",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-service-bays.svg",
-      "bytes": 779,
-      "sha256": "d1ce037fc216cde59114fc42e0188effaa23307fb128ca3540ecda15df1e1fbc"
+      "file": "img/kestrel-suspension.webp",
+      "bytes": 126676,
+      "sha256": "ab64813e324aea81eb15aecb5f60b95c5994befde55b88160701ca391276216e",
+      "source": "https://unsplash.com/photos/a-black-and-white-photo-of-a-car-with-its-hood-open-Pqv3vISYlqU",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-under-bonnet.svg",
-      "bytes": 677,
-      "sha256": "65790ab9f580051c5ad265dc09660bacdebc6980187e647170052bda22b0cc9e"
+      "file": "img/kestrel-suspension-800.webp",
+      "bytes": 54674,
+      "sha256": "fc625ffd4863c0d9bada8d51fc5e01548443929c89ab41525b00bc8c9d1613dc",
+      "source": "https://unsplash.com/photos/a-black-and-white-photo-of-a-car-with-its-hood-open-Pqv3vISYlqU",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-front-desk.svg",
-      "bytes": 679,
-      "sha256": "d78fe826045fc579aa774946a27d6aa831a29b492f94b40faa45dada875469c5"
+      "file": "img/kestrel-tyres.webp",
+      "bytes": 157424,
+      "sha256": "f1e2990c136f65663dfb3c374dc59b0e783a9638868b6c232d80bc933aa9db60",
+      "source": "https://unsplash.com/photos/person-holding-black-and-gray-metal-tool-CsYaNzll_rA",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-entrance.svg",
-      "bytes": 670,
-      "sha256": "befaf49e1369c74392fe2fd3f98bf27171773451ac985bfc895b983da69ca476"
+      "file": "img/kestrel-tyres-800.webp",
+      "bytes": 34618,
+      "sha256": "d98a6529120bf1accc3fc279e025270906f2f1e05b1bb2488225054c5e4b0837",
+      "source": "https://unsplash.com/photos/person-holding-black-and-gray-metal-tool-CsYaNzll_rA",
+      "licence": "Unsplash Licence"
     },
     {
-      "file": "img/kestrel-waiting-room.svg",
-      "bytes": 697,
-      "sha256": "9dfd091624c85c09983dfcdbeb1d622dd3dc021edae5623e6d0e26f5b889fbd8"
+      "file": "img/kestrel-servicing.webp",
+      "bytes": 170270,
+      "sha256": "2b8f9f982ae4a43bd7c1613f730568b8aeb5fe35d6e658956d7a255e283c0f93",
+      "source": "https://unsplash.com/photos/golden-oil-pouring-from-a-metal-spout-into-a-container-dDWVq_XEhus",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-servicing-800.webp",
+      "bytes": 27256,
+      "sha256": "b3af444bdf7644d71329286276a31e4418ce0fb349583e4ee6fe5b0592d022e2",
+      "source": "https://unsplash.com/photos/golden-oil-pouring-from-a-metal-spout-into-a-container-dDWVq_XEhus",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-mechanic.webp",
+      "bytes": 334792,
+      "sha256": "083edb0bb139716154ba09aa946a05d4e3d3e05842c7a2c9177d12e6a2267487",
+      "source": "https://unsplash.com/photos/black-suv-in-a-garage-iFQpqbLMOFU",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-mechanic-800.webp",
+      "bytes": 79124,
+      "sha256": "2f61ca1309e62d2103efe925249e47b6a696944b48cd93304b4f6e9e844a8fc5",
+      "source": "https://unsplash.com/photos/black-suv-in-a-garage-iFQpqbLMOFU",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-under-car.webp",
+      "bytes": 191144,
+      "sha256": "3096083885a165a5d77a1834a4a46f857d624f065a0666454a3745811cb6c8b7",
+      "source": "https://unsplash.com/photos/man-in-gray-shirt-sitting-on-red-plastic-chair-tZtgozUpZZc",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-under-car-800.webp",
+      "bytes": 68910,
+      "sha256": "d6389cc857715da66ed502c15e01bb43e66a0ee8fe690a47526f2c538f0951b5",
+      "source": "https://unsplash.com/photos/man-in-gray-shirt-sitting-on-red-plastic-chair-tZtgozUpZZc",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-door.webp",
+      "bytes": 242678,
+      "sha256": "d7309d6bdbc28d1ee4906826fe9125aa81f563bc67135eab3043257e338b8c4d",
+      "source": "https://unsplash.com/photos/a-grey-garage-door-next-to-a-brick-wall-2PXmPKqEIeQ",
+      "licence": "Unsplash Licence"
+    },
+    {
+      "file": "img/kestrel-door-800.webp",
+      "bytes": 64774,
+      "sha256": "c491617fab5d42d1455d882a9f46fd083ba473ce2c61017bdab3b1d602a1560b",
+      "source": "https://unsplash.com/photos/a-grey-garage-door-next-to-a-brick-wall-2PXmPKqEIeQ",
+      "licence": "Unsplash Licence"
     }
   ],
   "brand": [

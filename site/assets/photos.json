@@ -1,0 +1,13 @@
+{
+  "note": "Stock photos standing in for the fictional Kestrel Garage. Each one is free to use under the Unsplash Licence (https://unsplash.com/license). Chosen with no watermarks, logos, signs or number plates. Fetch with node scripts/make-media.mjs.",
+  "photos": [
+    { "name": "kestrel-workshop", "id": "photo-1792792963003-e45290c28443", "page": "https://unsplash.com/photos/black-convertible-in-auto-repair-shop-8Z-2KzjiIm8" },
+    { "name": "kestrel-brakes", "id": "photo-1609682932589-5ef2bd85980d", "page": "https://unsplash.com/photos/gray-and-brown-round-metal-tool-fwnTOncjeB0" },
+    { "name": "kestrel-suspension", "id": "photo-1679709161252-0229a8a9b586", "page": "https://unsplash.com/photos/a-black-and-white-photo-of-a-car-with-its-hood-open-Pqv3vISYlqU" },
+    { "name": "kestrel-tyres", "id": "photo-1599082267768-4815b2ea6bd2", "page": "https://unsplash.com/photos/person-holding-black-and-gray-metal-tool-CsYaNzll_rA", "crop": "&crop=focalpoint&fp-x=0.6&fp-y=0.4&fp-z=1.3" },
+    { "name": "kestrel-servicing", "id": "photo-1768689033119-c3ac1e437d20", "page": "https://unsplash.com/photos/golden-oil-pouring-from-a-metal-spout-into-a-container-dDWVq_XEhus" },
+    { "name": "kestrel-mechanic", "id": "photo-1625047509168-a7026f36de04", "page": "https://unsplash.com/photos/black-suv-in-a-garage-iFQpqbLMOFU" },
+    { "name": "kestrel-under-car", "id": "photo-1599474151975-1f978922fa02", "page": "https://unsplash.com/photos/man-in-gray-shirt-sitting-on-red-plastic-chair-tZtgozUpZZc" },
+    { "name": "kestrel-door", "id": "photo-1696992812596-3c0d4d2d1299", "page": "https://unsplash.com/photos/a-grey-garage-door-next-to-a-brick-wall-2PXmPKqEIeQ" }
+  ]
+}

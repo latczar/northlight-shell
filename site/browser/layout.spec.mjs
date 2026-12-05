@@ -35,7 +35,7 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [1280, 900]]
         await expect(facts.getByRole('row', { name: 'Monday to Friday 8am to 5.30pm' })).toBeVisible();
         await expect(facts.getByRole('row', { name: 'Saturday 8.30am to 12.30pm' })).toBeVisible();
         await expect(facts.getByRole('row', { name: 'Sunday Closed' })).toBeVisible();
-        await expect(page.locator('.cinematic-details')).toContainText('Monday to Friday');
+        await expect(page.locator('.hero-facts')).toContainText('Monday to Friday');
       }
       if (width <= 900) {
         if (path === '/') await page.locator('.services-overview').evaluate(el => el.scrollIntoView({ block: 'start' }));

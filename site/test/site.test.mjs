@@ -48,7 +48,7 @@ test("every committed image is used or reserved for configured content", () => {
   for (const f of readdirSync(join(root, "assets/img"))) assert.ok(used.includes(`/img/${f}`) || reservedImages.has(f), `unused ${f}`);
 });
 
-test("every image is a recorded placeholder that matches the generator and stays small", () => {
+test("every image is recorded with its source and stays small", () => {
   const manifest = JSON.parse(readFileSync(join(root, 'assets/media.json'), 'utf8'));
   const outputs = [...manifest.images, ...manifest.brand];
   const files = ['img', 'brand'].flatMap(folder => readdirSync(join(root, 'assets', folder)).map(file => `${folder}/${file}`));
@@ -58,9 +58,15 @@ test("every image is a recorded placeholder that matches the generator and stays
     const data = readFileSync(join(root, 'assets', output.file));
     assert.equal(createHash('sha256').update(data).digest('hex'), output.sha256, output.file);
     assert.equal(data.length, output.bytes, output.file);
-    assert.ok(output.file.endsWith('.svg') && data.length <= 20000, `${output.file} should be a small SVG placeholder`);
+    if (output.file.startsWith('brand/')) {
+      assert.ok(output.file.endsWith('.svg') && data.length <= 20000, `${output.file} should be a small SVG`);
+    } else {
+      assert.ok(output.file.endsWith('.webp') && data.length <= 350000, `${output.file} should be a WebP photo under 350 KB`);
+      assert.match(output.source ?? '', /^https:\/\/unsplash\.com\/photos\//, `${output.file} records where it came from`);
+      assert.equal(output.licence, 'Unsplash Licence', `${output.file} records its licence`);
+    }
   }
-  assert.match(site.credits, /placeholders for a fictional business/);
+  assert.match(site.credits, /stock images from Unsplash, standing in for a fictional business/);
 });
 
 test("brand guide: Northlight palette, self-hosted fonts and the Kestrel badge", () => {
@@ -120,7 +126,7 @@ test("text colors meet WCAG AA contrast (4.5:1)", () => {
   const pairs = [
     ["1f2328", "ffffff"], ["1f2328", "f6f8f8"], ["444c55", "ffffff"], ["444c55", "f6f8f8"], ["5b6670", "ffffff"], ["5b6670", "f6f8f8"],
     ["0f766e", "ffffff"], ["0f766e", "f6f8f8"], ["ffffff", "0f766e"], ["c5cdd3", "1f2328"], ["ffffff", "1f2328"], ["f0c36a", "1f2328"],
-    ["ffffff", "0b5e58"], ["2dd4bf", "132a2a"], ["2dd4bf", "101315"], ["5eead4", "12302e"], ["c5cdd3", "16191d"],
+    ["ffffff", "0b5e58"], ["0b5e58", "ffffff"], ["0b5e58", "f6f8f8"], ["2dd4bf", "132a2a"], ["2dd4bf", "101315"], ["5eead4", "12302e"], ["c5cdd3", "16191d"],
     ["b00020", "ffffff"], ["b00020", "f6f8f8"],
     // Brightest possible image at 30% opacity over #1f2328, rounded upward.
     ["ffffff", "666b71"],
