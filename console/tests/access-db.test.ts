@@ -54,6 +54,7 @@ beforeAll(async () => {
   db = new PGlite();
   await db.exec(SUPABASE_STUB);
   await db.exec(readFileSync(new URL("../supabase/migrations/20261124000000_agent_access.sql", import.meta.url), "utf8"));
+  await db.exec(readFileSync(new URL("../supabase/migrations/20261206000000_keepalive.sql", import.meta.url), "utf8"));
   // Jamie set a name on themselves (user metadata, which anyone can change about themselves); only Alex's came from an admin
   await db.exec(`insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values
     ('${ADMIN}', 'admin@northlight.example', '{}', '{}'),
@@ -182,5 +183,15 @@ describe("what a browser's session can do (RLS and grants)", () => {
     await expect(as("anon", null, () => db.query("select * from public.agent_access"))).rejects.toThrow(/permission denied/);
     await expect(as("anon", null, () => db.query("select public.access_user_id_for_email('jamie@kestrel.example')"))).rejects.toThrow(/permission denied/);
     await expect(as("authenticated", JAMIE, () => db.query(`select public.access_pending('${JAMIE}', 'kestrel')`))).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("the keep-alive row (.github/workflows/supabase-keepalive.yml)", () => {
+  it("lets the anon key read its one row and nothing more", async () => {
+    const rows = await as("anon", null, () => db.query<{ id: number }>("select id from public.keepalive limit 1"));
+    expect(rows.rows).toEqual([{ id: 1 }]);
+    await expect(as("anon", null, () => db.query("insert into public.keepalive (id) values (1)"))).rejects.toThrow(/permission denied/);
+    await expect(as("anon", null, () => db.query("delete from public.keepalive"))).rejects.toThrow(/permission denied/);
+    await expect(as("authenticated", JAMIE, () => db.query("select id from public.keepalive"))).rejects.toThrow(/permission denied/);
   });
 });
