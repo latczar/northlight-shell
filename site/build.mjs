@@ -115,6 +115,7 @@ const jsonLd = JSON.stringify({
 }).replace(/</g, "\\u003c");
 
 const address = `${esc(b.street)}<br>${esc(b.city)}, ${esc(b.region)}<br>${esc(b.postal)}`;
+const openSummary = b.hours.filter((h) => !h.closed).map((h) => `${esc(h.days)} ${esc(h.open)} to ${esc(h.close)}`).join(", ");
 // Directions say they open Google Maps only when the business has a real map link.
 const mapNote = b.directions_url.startsWith("https://") ? '<span class="sr"> (opens Google Maps)</span>' : "";
 
@@ -149,15 +150,21 @@ ${site.preview.noindex || !path ? '<meta name="robots" content="noindex, nofollo
 </head>
 <body${path === '/' ? ' class="home-page"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
+<aside class="topbar" aria-label="Address and opening hours">
+  <div class="topbar-inner">
+    <p>${esc(b.street)}, ${esc(b.city)} ${esc(b.postal)}</p>
+    <p>${openSummary}</p>
+  </div>
+</aside>
 <header class="masthead">
   <div class="masthead-inner">
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
-    <nav id="site-nav" class="nav" aria-label="Main">${nav}<a class="nav-call" href="${phoneHref}">Call ${esc(b.phone)}</a></nav>
     <a class="brand" href="/" aria-label="${esc(b.name)} home"><span class="brand-name">KESTREL</span><span class="brand-detail">GARAGE</span></a>
+    <nav id="site-nav" class="nav" aria-label="Main">${nav}<a class="nav-call" href="${phoneHref}">Call ${esc(b.phone)}</a></nav>
     <div class="masthead-actions">
-      <a class="masthead-phone" href="${phoneHref}">${esc(b.phone)}</a>
+      <a class="masthead-phone" href="${phoneHref}"><span class="masthead-phone-label">Call us</span> ${esc(b.phone)}</a>
       <a class="masthead-call" href="${phoneHref}" aria-label="Call ${esc(b.phone)}">${icon("phone", "call-icon")}</a>
       <a class="masthead-cta" href="${talk.href}">${talk.label}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
     </div>
   </div>
 </header>
@@ -217,33 +224,31 @@ const pageHero = ({ eyebrow, heading: h, intro, image, alt }, field) => `
 const visitBlock = (v) => `
 <section class="visit" aria-labelledby="visit-h">
   <div class="visit-inner">
-    <div class="visit-header">
-      <div class="visit-copy">
-        <p class="eyebrow">${esc(v.eyebrow)}</p>
-        <h2 class="display display--md" id="visit-h">${esc(v.heading)}</h2>
+    <div class="visit-main">
+      <p class="eyebrow">${esc(v.eyebrow)}</p>
+      <h2 class="display display--md" id="visit-h">${esc(v.heading)}</h2>
+      <div class="visit-details">
+        <div class="visit-detail">
+          <h3 class="visit-label">${esc(v.address_label)}</h3>
+          <address class="visit-address">${esc(b.name)}<br>${address}</address>
+          <a class="btn btn--outline-dark" href="${directions}"${ext(b.directions_url)}>Get directions${mapNote}</a>
+        </div>
+        <div class="visit-detail">
+          <h3 class="visit-label">${esc(v.hours_label)}</h3>
+          ${hoursTable()}
+        </div>
+        <div class="visit-detail">
+          <h3 class="visit-label">${esc(v.phone_label)}</h3>
+          <p class="visit-phone"><a href="${phoneHref}">${esc(b.phone)}</a></p>
+          <a class="btn btn--primary" href="${phoneHref}">${esc(v.phone_cta)}</a>
+        </div>
       </div>
-      <div class="visit-media">${picture(v.image, v.image_alt, { sizes: "(max-width: 700px) 100vw, 420px", field: "home.visit.image" })}</div>
+      <div class="visit-area">
+        <h3 class="visit-label">${esc(v.area_label)}</h3>
+        <ul>${b.service_area.map((area) => `<li>${esc(area)}</li>`).join("")}</ul>
+      </div>
     </div>
-    <div class="visit-details">
-      <div class="visit-detail">
-        <h3 class="visit-label">${esc(v.address_label)}</h3>
-        <address class="visit-address">${address}</address>
-        <a class="btn btn--primary" href="${directions}"${ext(b.directions_url)}>Get directions${mapNote}</a>
-      </div>
-      <div class="visit-detail">
-        <h3 class="visit-label">${esc(v.hours_label)}</h3>
-        ${hoursTable()}
-      </div>
-      <div class="visit-detail">
-        <h3 class="visit-label">${esc(v.phone_label)}</h3>
-        <p class="visit-phone"><a href="${phoneHref}">${esc(b.phone)}</a></p>
-        <a class="btn btn--outline-dark" href="${phoneHref}">${esc(v.phone_cta)}</a>
-      </div>
-    </div>
-    <div class="visit-area">
-      <h3 class="visit-label">${esc(v.area_label)}</h3>
-      <ul>${b.service_area.map((area) => `<li>${esc(area)}</li>`).join("")}</ul>
-    </div>
+    <div class="visit-media">${picture(v.image, v.image_alt, { sizes: "(max-width: 900px) 100vw, 440px", field: "home.visit.image" })}</div>
   </div>
 </section>`;
 
@@ -255,50 +260,62 @@ function home() {
   const hero = h.hero;
   const lead = h.slides[0];
   const film = h.hero_video;
-  const heroPhoto = picture(film?.poster ?? lead.image, lead.alt, { eager: true, sizes: "100vw", field: "home.hero_video.poster" });
-  const heroMedia = film ? `${heroPhoto}<video id="shop-film" data-desktop="${checkVideo(film.video, 'home.hero_video.video')}" data-phone="${checkVideo(film.mobile_video, 'home.hero_video.mobile_video')}" muted loop playsinline preload="none" aria-hidden="true"></video>` : heroPhoto;
-  const weekday = b.hours.find((day) => !day.closed);
+  const heroPhoto = picture(film?.poster ?? lead.image, lead.alt, { eager: true, sizes: "(max-width: 900px) 100vw, 600px", field: "home.hero_video.poster" });
+  const heroMedia = film ? `${heroPhoto}<video id="shop-film" data-desktop="${checkVideo(film.video, 'home.hero_video.video')}" data-phone="${checkVideo(film.mobile_video, 'home.hero_video.mobile_video')}" muted loop playsinline preload="none" aria-hidden="true"></video><button class="video-toggle hero-playback" type="button" aria-controls="shop-film" hidden>Play video</button>` : heroPhoto;
 
-  const tiles = h.tiles
+  const services = h.tiles
     .map((t, i) => {
       checkImage(t.image, `home.tiles[${i}].image`);
       const service = site.services.items.find(item => t.href === `/services/${item.id}/`);
       if (!service) throw new Error(`home.tiles[${i}] needs a matching service`);
-      return `<li><a class="tile" href="${url(t.href, `home.tiles[${i}].href`)}">${picture(t.image, "", { sizes: "(max-width: 700px) 50vw, (max-width: 1300px) 45vw, 580px", field: `home.tiles[${i}].image` })}<span class="tile-symbol" aria-hidden="true">${icon(t.icon, "tile-icon")}</span><span class="tile-label"><strong>${esc(t.label)}</strong><span class="tile-description">${service.list.filter(item => item.toLowerCase() !== t.label.toLowerCase()).slice(0, 2).map(esc).join(" · ")}</span></span><span class="tile-arrow" aria-hidden="true">↗</span></a></li>`;
+      return `<li class="service-card">
+      <div class="service-card-media">${picture(t.image, "", { sizes: "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 280px", field: `home.tiles[${i}].image` })}</div>
+      <div class="service-card-body">
+        <h3><a href="${url(t.href, `home.tiles[${i}].href`)}">${esc(t.label)}</a></h3>
+        <ul>${service.list.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
+      </div>
+    </li>`;
     })
-    .join("");
+    .join("\n    ");
+
+  const steps = h.steps?.items?.length ? `<section class="section steps" aria-labelledby="steps-h">
+  <div class="section-head"><h2 class="display display--md" id="steps-h">${esc(h.steps.heading)}</h2></div>
+  <ol class="step-list">${h.steps.items.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join("")}</ol>
+</section>` : "";
 
   const quotes = h.reviews.quotes.map((q) => `<figure class="quote"><blockquote><p>“${esc(q.text)}”</p></blockquote><figcaption>${esc(q.author)}<br><small>Sample review for a fictional business</small></figcaption></figure>`).join("");
 
   const body = `
-<section class="hero hero--cinematic" aria-labelledby="hero-heading">
-  <div class="cinematic-stage">
-    <div class="cinematic-media">${heroMedia}</div>
-    <button class="video-toggle hero-playback" type="button" aria-controls="shop-film" hidden>Play video</button>
-    <div class="cinematic-copy">
-      <p class="cinematic-eyebrow">${esc(hero.eyebrow)}</p>
-      <h1 id="hero-heading">${hero.heading_lines.map((line) => `<span>${esc(line)}</span>`).join(" ")}${hero.accent ? ` <span class="cinematic-accent">${esc(hero.accent)}</span>` : ""}</h1>
-      <p class="cinematic-description">${esc(lead.body)}</p>
-      <div class="cinematic-actions">
-        <a class="cinematic-primary" href="${primary.href}">${primary.label}<span aria-hidden="true">→</span></a>
-        <a class="cinematic-secondary" href="${directions}"${ext(b.directions_url)}>Get directions</a>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker">${esc(hero.eyebrow)}</p>
+      <h1 id="hero-heading">${hero.heading_lines.map(esc).join(" ")}${hero.accent ? ` <span class="accent-line">${esc(hero.accent)}</span>` : ""}</h1>
+      <p class="hero-text">${esc(lead.body)}</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="${primary.href}">${primary.label}</a>
+        <a class="btn btn--outline-dark" href="${directions}"${ext(b.directions_url)}>Find the garage${mapNote}</a>
       </div>
+      <ul class="hero-facts">
+        <li><strong>Open</strong> ${openSummary}</li>
+        <li><strong>${esc(b.street)}</strong> ${esc(hero.location_note)}</li>
+      </ul>
     </div>
-  </div>
-  <div class="cinematic-details">
-    <span><strong>${esc(hero.local_note)}</strong> ${esc(hero.location_note)}</span>
-    <span><strong>${esc(weekday.days)}</strong> ${esc(weekday.open)} to ${esc(weekday.close)}</span>
-    <span><strong>${esc(b.street)}</strong> ${esc(b.city)}, ${esc(b.region)}</span>
+    <div class="hero-media">${heroMedia}</div>
   </div>
 </section>
 
 <section class="section services-overview" aria-labelledby="tiles-h">
-  <div class="section-head services-heading">
-    <div><p class="eyebrow">${esc(h.tiles_eyebrow)}</p><h2 class="display display--md" id="tiles-h">${esc(h.tiles_heading)}</h2></div>
-    <a class="link" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
+  <div class="section-head section-head--split">
+    <h2 class="display display--md" id="tiles-h">${esc(h.tiles_heading)}</h2>
+    <a class="link" href="/services/">All services <span aria-hidden="true">→</span></a>
   </div>
-  <ul class="tiles">${tiles}</ul>
+  <ul class="service-grid">
+    ${services}
+  </ul>
 </section>
+
+${steps}
 
 ${h.expect.video ? `<section class="section expect" aria-labelledby="expect-h">
   <div class="section-head">
@@ -319,27 +336,33 @@ ${h.people.enabled ? `<section class="section people" aria-labelledby="people-h"
   </div>
 </section>` : ""}
 
-${h.reviews.enabled ? `<section class="section section--dark reviews" aria-labelledby="reviews-h">
-  <h2 class="eyebrow eyebrow--light" id="reviews-h">${esc(h.reviews.eyebrow)}</h2>
+${h.reviews.enabled ? `<section class="section reviews" aria-labelledby="reviews-h">
+  <h2 class="display display--md" id="reviews-h">${esc(h.reviews.eyebrow)}</h2>
   <div class="quotes">${quotes}</div>
 </section>` : ""}
 
 <section class="section focus" aria-labelledby="focus-h">
   <div class="focus-panel">
-    <div class="focus-photo">${picture(h.focus.image, h.focus.image_alt, { sizes: "(max-width: 700px) 100vw, 50vw", field: "home.focus.image" })}</div>
-    <div class="focus-copy"><p class="eyebrow">${esc(h.focus.eyebrow)}</p><h2 class="display display--md" id="focus-h">${esc(h.focus.heading)}</h2><p class="section-intro">${esc(h.focus.body)}</p><a class="link" href="/about/">${esc(site.about.eyebrow)} <span aria-hidden="true">↗</span></a></div>
+    <div class="focus-photo">${picture(h.focus.image, h.focus.image_alt, { sizes: "(max-width: 900px) 100vw, 50vw", field: "home.focus.image" })}</div>
+    <div class="focus-copy">
+      <p class="eyebrow">${esc(h.focus.eyebrow)}</p>
+      <h2 class="display display--md" id="focus-h">${esc(h.focus.heading)}</h2>
+      <p>${esc(h.focus.body)}</p>
+      <a class="link" href="/about/">More about the garage <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
 ${news.length ? `<section class="section news-strip" aria-labelledby="news-h">
-  <div class="section-head"><p class="eyebrow">From the garage</p><h2 class="display display--md" id="news-h">Tips and garage news.</h2></div>
+  <div class="section-head section-head--split"><h2 class="display display--md" id="news-h">Latest news and advice</h2><a class="link" href="/news/">All news <span aria-hidden="true">→</span></a></div>
   <div class="cards">${news.slice(0, 3).map((p) => newsCard(p)).join("")}</div>
-  <p class="news-all"><a class="link" href="/news/">See all news</a></p>
 </section>
 ` : ""}<section class="cta-band" aria-labelledby="talk-h">
-  <h2 class="display display--md" id="talk-h">${heading(h.talk)}</h2>
-  <p>${esc(h.talk.body)}</p>
-  <div class="actions"><a class="btn btn--primary" href="${talk.href}">${talk.label}</a><a class="btn btn--outline" href="${phoneHref}">Call ${esc(b.phone)}</a></div>
+  <div class="cta-band-inner">
+    <div><h2 class="display display--md" id="talk-h">${heading(h.talk)}</h2>
+    <p>${esc(h.talk.body)}</p></div>
+    <div class="actions"><a class="btn btn--primary" href="${phoneHref}">Call ${esc(b.phone)}</a><a class="btn btn--outline" href="${talk.href}">${talk.label}</a></div>
+  </div>
 </section>
 ${visitBlock(h.visit)}`;
   return layout({ page: h, path: "/", body });
@@ -441,7 +464,7 @@ ${site.preview.noindex ? `  <form class="form" id="appointment" novalidate aria-
 }
 
 function notFound() {
-  const body = `<section class="section section--center notfound"><p class="eyebrow">404</p><h1 class="display display--md">That page took a wrong turning.</h1><p><a class="btn btn--primary" href="/">Back to home</a></p></section>`;
+  const body = `<section class="section section--center notfound"><p class="eyebrow">404</p><h1 class="display display--md">Sorry, we can't find that page</h1><p><a class="btn btn--primary" href="/">Back to home</a></p></section>`;
   return layout({ page: { title: `Page not found | ${b.name}`, description: site.home.description }, path: "", body });
 }
 
@@ -510,7 +533,7 @@ function newsIndex() {
   const body = `
 <section class="section news-head">
   <p class="eyebrow">News</p>
-  <h1 class="display display--md">From the garage. <span class="accent-line">Tips and straight answers.</span></h1>
+  <h1 class="display display--md">News and advice</h1>
   <p class="section-intro">Practical advice on MOTs, brakes, suspension and tyres from the team at ${esc(b.name)}.</p>
 </section>
 <section class="section news-list" aria-label="Latest posts">

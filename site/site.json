@@ -64,7 +64,7 @@
     }
   ],
   "talk_cta": {
-    "label": "Plan your visit",
+    "label": "Book a visit",
     "href": "/contact/#appointment"
   },
   "home": {
@@ -74,7 +74,7 @@
       {
         "tab": "Local garage",
         "heading": "The friendly local garage",
-        "body": "Brakes, suspension, tyres and servicing in Milbrook, with straight answers before any work starts.",
+        "body": "Book your car in with a local garage that tells you plainly what it needs, and what it doesn't, before any work starts.",
         "image": "kestrel-exterior.svg",
         "video": "",
         "alt": "Illustration of the Kestrel Garage workshop with three roller doors",
@@ -98,11 +98,11 @@
       }
     ],
     "primary_cta": {
-      "label": "Call to book",
+      "label": "Call 01632 960 041",
       "href": "tel:+441632960041"
     },
-    "tiles_eyebrow": "What we do",
-    "tiles_heading": "What we work on.",
+    "tiles_eyebrow": "Services",
+    "tiles_heading": "What we work on",
     "tiles": [
       {
         "label": "Brakes",
@@ -168,9 +168,9 @@
       "enabled": false
     },
     "focus": {
-      "eyebrow": "Focused on what we do best",
-      "heading": "Brakes, suspension and tyres, done properly.",
-      "body": "Call the garage to talk through the work your car needs. We do not offer bodywork, paintwork or welding.",
+      "eyebrow": "What we focus on",
+      "heading": "Brakes, suspension and tyres are most of our work",
+      "body": "Call the garage to talk through the work your car needs. We don't offer bodywork, paintwork or welding, so we'll tell you if it's a job for someone else.",
       "excluded": [
         "Bodywork",
         "Paintwork",
@@ -181,7 +181,7 @@
     },
     "visit": {
       "eyebrow": "Your local garage in Milbrook",
-      "heading": "Visit the garage.",
+      "heading": "Visit the garage",
       "image": "kestrel-entrance.svg",
       "image_alt": "Illustration of the garage entrance",
       "address_label": "Find us",
@@ -191,26 +191,42 @@
       "area_label": "Serving our neighbours"
     },
     "talk": {
-      "heading": "Car questions?",
-      "accent": "Start here.",
-      "body": "Tell us what you're noticing. We'll help you work out the next step."
+      "heading": "Need to book your car in?",
+      "accent": "",
+      "body": "Call the front desk with the make, model and registration and tell us what you've noticed. We'll find a day that works."
     },
     "hero": {
-      "eyebrow": "Milbrook, Northshire",
+      "eyebrow": "Independent garage in Milbrook, Northshire",
       "heading_lines": [
-        "Milbrook's",
-        "Independent Garage"
+        "Brakes, suspension, tyres and servicing in Milbrook"
       ],
       "accent": "",
-      "local_note": "Independent.",
-      "location_note": "Right here on Mill Lane."
+      "local_note": "On Mill Lane",
+      "location_note": "a short walk from Milbrook station"
+    },
+    "steps": {
+      "heading": "Booking your car in",
+      "items": [
+        {
+          "title": "Give us a ring",
+          "body": "Call the front desk with the make, model and registration, what you've noticed, and a day that suits you."
+        },
+        {
+          "title": "Drop the car off",
+          "body": "Bring it to Mill Lane on the day we agree. We're a short walk from Milbrook station if you'd rather not wait."
+        },
+        {
+          "title": "Hear what it needs first",
+          "body": "We'll explain what the car needs, and what it doesn't, before any work starts."
+        }
+      ]
     }
   },
   "services": {
     "title": "Services | Kestrel Garage, Milbrook",
     "description": "Brake repairs, suspension and steering, tyres, wheel alignment and servicing at Kestrel Garage on Mill Lane, Milbrook.",
     "eyebrow": "Services",
-    "heading": "Brakes. Suspension. Tyres.",
+    "heading": "Garage services in Milbrook",
     "intro": "Brake repairs, suspension and steering, tyres and routine servicing. Call the garage to talk about your car and arrange a visit.",
     "hero_image": "kestrel-service-bays.svg",
     "hero_alt": "Illustration of a car on a workshop lift",
@@ -272,7 +288,7 @@
     "title": "About | Kestrel Garage, Milbrook",
     "description": "An independent garage on Mill Lane in Milbrook. Find our location, opening hours and contact details.",
     "eyebrow": "About Kestrel",
-    "heading": "Kestrel, on Mill Lane.",
+    "heading": "About Kestrel Garage",
     "intro": "Kestrel Garage sits on Mill Lane in Milbrook, looking after drivers from the town and the surrounding villages.",
     "hero_image": "kestrel-waiting-room.svg",
     "hero_alt": "Illustration of the waiting area with a chair and a cup of tea",
@@ -289,8 +305,8 @@
     "title": "Visit and Bookings | Kestrel Garage, Milbrook",
     "description": "Find Kestrel Garage at 14 Mill Lane, Milbrook MB1 4KG. Open weekdays and Saturday mornings. Call 01632 960 041 to book.",
     "eyebrow": "Visit",
-    "heading": "Car questions?",
-    "intro": "Tell us what you're noticing. We'll help you work out the next step. Call or pop in to the garage.",
+    "heading": "Visit or book",
+    "intro": "Call the front desk or pop in to the garage on Mill Lane. Tell us what you're noticing and we'll help you work out the next step.",
     "form": {
       "heading": "Request a booking",
       "services": [
@@ -302,9 +318,9 @@
       ],
       "preview_note": "Demo site: this form doesn't send. Kestrel Garage is a fictional business."
     },
-    "accent": "Start here.",
+    "accent": "",
     "booking": {
-      "heading": "Let's get you booked in.",
+      "heading": "Book by phone",
       "body": "Call the front desk with your car's make, model and registration, the work you need, and a day that suits you. We'll confirm availability and the next step.",
       "cta": "Call 01632 960 041"
     }

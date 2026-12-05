@@ -3,48 +3,48 @@
   "images": [
     {
       "file": "img/kestrel-exterior.svg",
-      "bytes": 2140,
-      "sha256": "3722aee37ca55e66d0de755b5f8ef93624d704bc2ee4aa5d0466faeeda559199"
+      "bytes": 7129,
+      "sha256": "ba4b5458a38b142cc328859220861d9399fb7a9c5dcc0f317bb3783e0fd734f5"
     },
     {
       "file": "img/kestrel-brakes.svg",
-      "bytes": 730,
-      "sha256": "4b71d821a264051cb9c643e04cc8f691e3ea38c1f29dc3a7f3ad8509aa6b2cef"
+      "bytes": 4602,
+      "sha256": "42e9b5de7f6028916166dea74acb18c6cc587217205550d60131cbfeaabcdc79"
     },
     {
       "file": "img/kestrel-suspension.svg",
-      "bytes": 668,
-      "sha256": "641a2b18dcb609b4a428f43ef4b5f39027173b90503c171b61ec6e079b1c64a0"
+      "bytes": 2492,
+      "sha256": "e470f7d21efc98c8451f242e4b968c9feebc4d9ded68b0068e6aaaa269c44075"
     },
     {
       "file": "img/kestrel-tyres.svg",
-      "bytes": 696,
-      "sha256": "cf2c3a09d3c22d7395fcd613c82d6ba6727eca4b66888ed6e780abcf1674f44d"
+      "bytes": 9770,
+      "sha256": "ac3fc472635dfdb3221b83f6cf072503ca9f10814b6957120bc263854235e7a3"
     },
     {
       "file": "img/kestrel-service-bays.svg",
-      "bytes": 779,
-      "sha256": "d1ce037fc216cde59114fc42e0188effaa23307fb128ca3540ecda15df1e1fbc"
+      "bytes": 3482,
+      "sha256": "459ac549feb06fea77cc2d9711301cc0dc4167b893b2ce3c92f55ddd0ac6c4b3"
     },
     {
       "file": "img/kestrel-under-bonnet.svg",
-      "bytes": 677,
-      "sha256": "65790ab9f580051c5ad265dc09660bacdebc6980187e647170052bda22b0cc9e"
+      "bytes": 1897,
+      "sha256": "52b3a7184fc278215d4b7092415f8da51ff8decf5fb969d6f9ae6c78ec02440e"
     },
     {
       "file": "img/kestrel-front-desk.svg",
-      "bytes": 679,
-      "sha256": "d78fe826045fc579aa774946a27d6aa831a29b492f94b40faa45dada875469c5"
+      "bytes": 3794,
+      "sha256": "b2aa9be79d831422e9b73f747b9dcd05ebaa13e229e5ac6572e5ce372d37135c"
     },
     {
       "file": "img/kestrel-entrance.svg",
-      "bytes": 670,
-      "sha256": "befaf49e1369c74392fe2fd3f98bf27171773451ac985bfc895b983da69ca476"
+      "bytes": 3350,
+      "sha256": "47523a5ff032cabf5fff7be427fde3d08150d504b4861e54ff237effba92bd85"
     },
     {
       "file": "img/kestrel-waiting-room.svg",
-      "bytes": 697,
-      "sha256": "9dfd091624c85c09983dfcdbeb1d622dd3dc021edae5623e6d0e26f5b889fbd8"
+      "bytes": 2179,
+      "sha256": "eb8ce3d75dffdf0f3c8616c5ad7e2d807acea6409005ef222ecc993f73369f97"
     }
   ],
   "brand": [

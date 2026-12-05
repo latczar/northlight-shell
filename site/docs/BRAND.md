@@ -28,4 +28,8 @@ Headings use Manrope and body text uses Inter. Both are self-hosted from the `@f
 
 ## Images
 
-All images are flat SVG illustrations in the theme colours. They are placeholders for a fictional business and must not be replaced with photos of real places or people.
+All images are flat SVG illustrations of an ordinary garage in daylight: muted greys with teal, amber and a red tool chest, no gradients or glows. They are placeholders for a fictional business and must not be replaced with photos of real places or people.
+
+## Look and voice
+
+The site should read like a real independent garage, not a tech product. Pages are light, with charcoal kept for the top bar, the booking band and the footer. Headings are plain statements without full stops or slogans. The phone number, opening hours and address are always close at hand.

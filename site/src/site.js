@@ -2,7 +2,7 @@
 const film = document.querySelector('#shop-film');
 if (film) {
   const control = document.querySelector('.hero-playback');
-  const stage = film.closest('.cinematic-stage');
+  const stage = film.closest('.hero-media');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const prefersStill = () => motion.matches || navigator.connection?.saveData === true;
   let wantsPlayback = !prefersStill();
@@ -66,7 +66,7 @@ matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && 
 // Keep the ordinary bar when observation is unavailable, including without JavaScript.
 // Observe the introduction through its final actions, so short screens also catch
 // jumps from above the buttons to below them without an intermediate scroll frame.
-const contactIntro = document.querySelector('.cinematic-copy');
+const contactIntro = document.querySelector('.hero-copy');
 if (contactIntro && typeof IntersectionObserver === 'function') {
   const root = document.documentElement;
   let contactObserver;

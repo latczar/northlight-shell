@@ -120,7 +120,7 @@ test("text colors meet WCAG AA contrast (4.5:1)", () => {
   const pairs = [
     ["1f2328", "ffffff"], ["1f2328", "f6f8f8"], ["444c55", "ffffff"], ["444c55", "f6f8f8"], ["5b6670", "ffffff"], ["5b6670", "f6f8f8"],
     ["0f766e", "ffffff"], ["0f766e", "f6f8f8"], ["ffffff", "0f766e"], ["c5cdd3", "1f2328"], ["ffffff", "1f2328"], ["f0c36a", "1f2328"],
-    ["ffffff", "0b5e58"], ["2dd4bf", "132a2a"], ["2dd4bf", "101315"], ["5eead4", "12302e"], ["c5cdd3", "16191d"],
+    ["ffffff", "0b5e58"], ["0b5e58", "ffffff"], ["0b5e58", "f6f8f8"], ["2dd4bf", "132a2a"], ["2dd4bf", "101315"], ["5eead4", "12302e"], ["c5cdd3", "16191d"],
     ["b00020", "ffffff"], ["b00020", "f6f8f8"],
     // Brightest possible image at 30% opacity over #1f2328, rounded upward.
     ["ffffff", "666b71"],
