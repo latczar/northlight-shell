@@ -71,7 +71,7 @@ Make each value with `openssl rand -hex 32` (the brain refuses approver keys sho
 
 1. **Supabase.** Create the Northlight project. Run the files in `supabase/migrations/` in order (SQL editor or
    `supabase db push`). On the free plan, the project pauses after about a week without use, which breaks sign-in.
-   `.github/workflows/supabase-keepalive.yml` stops that by reading one row every three days. It needs the repository
+   `.github/workflows/supabase-keepalive.yml` stops that by reading one row every day. It needs the repository
    secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`, with the same values as `NEXT_PUBLIC_SUPABASE_URL` and
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (`.env.example`). Under Authentication:
    - Sign In / Providers: turn **off** "Allow new users to sign up" (People adds accounts through the admin API, which
