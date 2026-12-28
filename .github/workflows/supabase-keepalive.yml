@@ -1,8 +1,9 @@
 name: Supabase keep-alive
 
 # The console's Supabase project is on the free plan, which pauses after about a week without use. A paused project breaks
-# sign-in. Every three days this reads the one row in public.keepalive
+# sign-in. Every day this reads the one row in public.keepalive
 # (console/supabase/migrations/20261206000000_keepalive.sql) with the public anon key, so the project never sits idle that long.
+# Every three days was not enough: the project paused in late December 2026, days after a good read.
 #
 # Repository secrets: SUPABASE_URL (https://<project ref>.supabase.co) and SUPABASE_ANON_KEY (the console's
 # NEXT_PUBLIC_SUPABASE_ANON_KEY).
@@ -12,8 +13,8 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    # 06:17 UTC on the 1st, 4th, 7th ... of each month: never more than three days apart
-    - cron: "17 6 */3 * *"
+    # 06:17 UTC every day
+    - cron: "17 6 * * *"
   workflow_dispatch:
   # A change to this file is tried against the live project on its pull request.
   pull_request:
